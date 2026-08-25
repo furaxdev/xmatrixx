@@ -1,4 +1,4 @@
-package dev.furax.cmatrix
+package dev.furax.hollywood
 
 import android.app.Activity
 import android.graphics.Color
@@ -13,17 +13,17 @@ import androidx.core.view.WindowInsetsControllerCompat
  */
 class MainActivity : Activity() {
 
-    private lateinit var matrixView: MatrixSurfaceView
+    private lateinit var hollywoodView: HollywoodSurfaceView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // L'ecran ne doit pas s'eteindre tant que la pluie tourne.
+        // L'ecran ne doit pas s'eteindre tant que la demo tourne.
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         window.setBackgroundDrawableResource(android.R.color.black)
 
-        matrixView = MatrixSurfaceView(this)
-        setContentView(matrixView)
+        hollywoodView = HollywoodSurfaceView(this)
+        setContentView(hollywoodView)
 
         goFullscreen()
     }
@@ -42,7 +42,7 @@ class MainActivity : Activity() {
             window.navigationBarColor = Color.BLACK
         }
 
-        WindowInsetsControllerCompat(window, matrixView).apply {
+        WindowInsetsControllerCompat(window, hollywoodView).apply {
             hide(WindowInsetsCompat.Type.systemBars())
             systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -51,11 +51,11 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        matrixView.resume()
+        hollywoodView.resume()
     }
 
     override fun onPause() {
-        matrixView.pause()
+        hollywoodView.pause()
         super.onPause()
     }
 }

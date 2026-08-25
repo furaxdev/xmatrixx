@@ -9,17 +9,46 @@
         android:fillColor="#000000"
         android:pathData="M0,0h108v108h-108z" />
 
-    <!-- Trois colonnes de pluie stylisees -->
+    <!-- Fenetre de terminal -->
     <path
-        android:fillColor="#00FF41"
-        android:pathData="M26,20h10v10h-10z M26,36h10v10h-10z M26,52h10v10h-10z" />
+        android:strokeColor="#33FF66"
+        android:strokeWidth="3"
+        android:pathData="M16,26 h76 v58 h-76 z" />
+
+    <!-- Barre de titre -->
     <path
-        android:fillColor="#00FF41"
-        android:pathData="M49,32h10v10h-10z M49,48h10v10h-10z M49,64h10v10h-10z M49,80h10v10h-10z" />
+        android:strokeColor="#33FF66"
+        android:strokeWidth="3"
+        android:pathData="M16,38 h76" />
+
+    <!-- Pastilles de la barre de titre -->
     <path
-        android:fillColor="#00FF41"
-        android:pathData="M72,24h10v10h-10z M72,40h10v10h-10z" />
+        android:fillColor="#FF5050"
+        android:pathData="M24,32 m-2.4,0 a2.4,2.4 0,1 1,4.8 0 a2.4,2.4 0,1 1,-4.8 0" />
+    <path
+        android:fillColor="#FFBF40"
+        android:pathData="M33,32 m-2.4,0 a2.4,2.4 0,1 1,4.8 0 a2.4,2.4 0,1 1,-4.8 0" />
+    <path
+        android:fillColor="#33FF66"
+        android:pathData="M42,32 m-2.4,0 a2.4,2.4 0,1 1,4.8 0 a2.4,2.4 0,1 1,-4.8 0" />
+
+    <!-- Lignes de texte factices -->
+    <path
+        android:fillColor="#33FF66"
+        android:pathData="M23,47 h38v4h-38z" />
+    <path
+        android:fillColor="#1E7A40"
+        android:pathData="M23,57 h50v4h-50z" />
+    <path
+        android:fillColor="#FFBF40"
+        android:pathData="M23,67 h28v4h-28z" />
+    <path
+        android:fillColor="#1E7A40"
+        android:pathData="M23,77 h44v4h-44z" />
+
+    <!-- Curseur clignotant -->
     <path
         android:fillColor="#C8FFC8"
-        android:pathData="M26,68h10v10h-10z M49,96h10v10h-10z M72,56h10v10h-10z" />
+        android:pathData="M64,67 h6v4h-6z" />
+
 </vector>

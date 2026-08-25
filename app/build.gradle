@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace 'dev.furax.cmatrix'
+    namespace 'dev.furax.hollywood'
     compileSdk 34
 
     defaultConfig {
-        applicationId "dev.furax.cmatrix"
+        applicationId "dev.furax.hollywood"
         minSdk 21
         targetSdk 34
         versionCode 1

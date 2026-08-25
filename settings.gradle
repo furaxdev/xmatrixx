@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "cmatrix-android"
+rootProject.name = "hollywood-android"
 include ':app'
