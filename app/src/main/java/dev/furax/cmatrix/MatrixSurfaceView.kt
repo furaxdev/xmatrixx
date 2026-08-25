@@ -27,7 +27,7 @@ class MatrixSurfaceView @JvmOverloads constructor(
 
     private companion object {
         /** Taille de glyphe en dp : pilote la densite de colonnes a l'ecran. */
-        const val GLYPH_DP = 13f
+        const val GLYPH_DP = 10f
 
         /** Vitesse de chute, en lignes par seconde. */
         const val SPEED_MIN = 6f
@@ -39,6 +39,13 @@ class MatrixSurfaceView @JvmOverloads constructor(
 
         /** Probabilite par colonne et par frame qu'un glyphe de la trainee scintille. */
         const val FLICKER_CHANCE = 0.06f
+
+        /**
+         * Hauteur de relance d'une colonne, en fraction de l'ecran au-dessus du bord haut.
+         * Plus la valeur est grande, plus la colonne met de temps a revenir : au-dela de ~0.5
+         * l'ecran se vide par plaques entre deux passages.
+         */
+        const val RESPAWN_LEAD = 0.4f
 
         /** Couleurs : tete quasi blanche, corps vert Matrix, queue qui s'eteint. */
         val HEAD_COLOR = Color.rgb(200, 255, 200)
@@ -109,7 +116,11 @@ class MatrixSurfaceView @JvmOverloads constructor(
             for (i in glyphs.indices) glyphs[i] = random.nextInt(charset.size)
             trail = random.nextInt(TRAIL_MIN, TRAIL_MAX + 1)
             speed = SPEED_MIN + random.nextFloat() * (SPEED_MAX - SPEED_MIN)
-            head = if (startAbove) -random.nextFloat() * rows else random.nextFloat() * rows
+            head = if (startAbove) {
+                -random.nextFloat() * rows * RESPAWN_LEAD
+            } else {
+                random.nextFloat() * rows
+            }
             lastRow = Int.MIN_VALUE
             flickerRow = -1
         }

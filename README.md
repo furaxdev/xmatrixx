@@ -65,6 +65,7 @@ Les constantes de rendu sont regroupees en haut de `MatrixSurfaceView.kt` :
 | `SPEED_MIN` / `SPEED_MAX` | vitesse de chute, en lignes par seconde |
 | `TRAIL_MIN` / `TRAIL_MAX` | longueur de la trainee |
 | `FLICKER_CHANCE` | frequence du scintillement |
+| `RESPAWN_LEAD` | hauteur de relance d'une colonne → temps mort entre deux passages |
 | `HEAD_COLOR` / `GLOW_COLOR` | couleurs de la tete et du halo |
 
 ## Licence
