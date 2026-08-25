@@ -1,4 +1,4 @@
-package dev.furax.cmatrix
+package dev.furax.sl
 
 import android.app.Activity
 import android.graphics.Color
@@ -13,24 +13,22 @@ import androidx.core.view.WindowInsetsControllerCompat
  */
 class MainActivity : Activity() {
 
-    private lateinit var matrixView: MatrixSurfaceView
+    private lateinit var trainView: TrainSurfaceView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // L'ecran ne doit pas s'eteindre tant que la pluie tourne.
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         window.setBackgroundDrawableResource(android.R.color.black)
 
-        matrixView = MatrixSurfaceView(this)
-        setContentView(matrixView)
+        trainView = TrainSurfaceView(this)
+        setContentView(trainView)
 
         goFullscreen()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        // Le mode immersif se perd apres une notification ou un swipe : on le reprend.
         if (hasFocus) goFullscreen()
     }
 
@@ -42,7 +40,7 @@ class MainActivity : Activity() {
             window.navigationBarColor = Color.BLACK
         }
 
-        WindowInsetsControllerCompat(window, matrixView).apply {
+        WindowInsetsControllerCompat(window, trainView).apply {
             hide(WindowInsetsCompat.Type.systemBars())
             systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -51,11 +49,11 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        matrixView.resume()
+        trainView.resume()
     }
 
     override fun onPause() {
-        matrixView.pause()
+        trainView.pause()
         super.onPause()
     }
 }
